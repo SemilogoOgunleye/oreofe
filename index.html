@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OreOfe: 11+ practice for the Kent Test and the Medway Test</title>
+<meta name="description" content="11+ practice built for the Kent Test and the Medway Test as two different exams. Five free questions a day, honest school cut-offs, no adverts and no tracking. Try the app in your browser.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#022457">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OreOfe">
+<meta property="og:title" content="OreOfe: 11+ practice for the Kent Test and the Medway Test">
+<meta property="og:description" content="11+ practice built for the Kent Test and the Medway Test as two different exams. Five free questions a day, honest school cut-offs, no adverts and no tracking. Try the app in your browser.">
+<meta property="og:url" content="https://semilogoogunleye.github.io/oreofe/">
+<link rel="canonical" href="https://semilogoogunleye.github.io/oreofe/">
+<meta property="og:image" content="https://semilogoogunleye.github.io/oreofe/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The OreOfe mark on a deep navy field.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app-icon.png" sizes="256x256" type="image/png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root { --navy: #022457; --deep: #00173e; --gold: #fbbd24; --white: #ffffff; --sky: #e6effc; --soft: #4c5f7b; --line: #cad6e8; --navy-line: #3a5a8c; --on-navy: #cbd8eb; --green: #1f6b2f; --green-soft: #e6fae7; --red: #a8363d; --red-soft: #fff0ef; --shadow: 0 23 62; }
+/* The look of the marketing page. Colours arrive from PALETTE in build.mjs, which measures every
+   pair for contrast; none is written here. Sections are flat blocks of the brand's own colours,
+   stacked like sheets of paper, and the depth is kept for the one object that needs it. */
+
+@font-face { font-family: Gabarito; src: url(fonts/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Atkinson; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+/* Atkinson's zero is slashed and an exam paper's is not. These two files hold one glyph each, and
+   need a family of their own: a face with another weight range never joins a variable font's. */
+@font-face { font-family: Zero; src: url(fonts/zero-400.woff) format("woff"); font-weight: 400; unicode-range: U+30; font-display: swap; }
+@font-face { font-family: Zero; src: url(fonts/zero-600.woff) format("woff"); font-weight: 600; unicode-range: U+30; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --display: Gabarito, system-ui, sans-serif;
+  --text: Zero, Atkinson, system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --curve: clamp(1.75rem, 4vw, 3.5rem);
+  --out: cubic-bezier(.23, 1, .32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--navy); color: var(--navy); font: 400 1.125rem/1.6 var(--text); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(2.9rem, 6.6vw, 6.25rem); line-height: .95; letter-spacing: -.022em; }
+h2 { font-size: clamp(2.5rem, 5.6vw, 5.25rem); line-height: .98; letter-spacing: -.02em; }
+h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+strong { font-weight: 600; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: .5rem; }
+.lead { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.5; max-width: 34em; margin-top: 1.5rem; }
+.source { font-size: 1rem; line-height: 1.55; max-width: 46em; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--gold); padding: .75rem 1.25rem; border-radius: .75rem; }
+.skip:focus { top: 1rem; }
+.wrap { max-width: 82rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---- sheets: each section overlaps the one above it by its own rounded corner */
+.sheet { position: relative; padding-block: var(--section) calc(var(--section) + var(--curve)); margin-bottom: calc(var(--curve) * -1); border-radius: var(--curve) var(--curve) 0 0; scroll-margin-top: -1px; }
+.white { background: var(--white); }
+.sky { background: var(--sky); }
+.gold { background: var(--gold); }
+.navy { background: var(--navy); color: var(--white); }
+.deep { background: var(--deep); color: var(--on-navy); margin-bottom: 0; padding-block: clamp(3.5rem, 7vw, 6rem) 3rem; }
+.white .source, .sky .source, .white dd { color: var(--soft); }
+.navy .lead, .navy .source { color: var(--on-navy); }
+.intro { max-width: 58rem; }
+
+/* ---- buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .85rem 1.75rem; border: 2px solid transparent; border-radius: 99rem; font: 600 1.1875rem/1.1 var(--display); text-decoration: none; white-space: nowrap; touch-action: manipulation; user-select: none; transition: transform .16s var(--out), background-color .16s; }
+.btn:active { transform: scale(.97); }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-line { border-color: var(--navy-line); color: var(--white); }
+.btn.small { min-height: 2.875rem; padding: .5rem 1.25rem; font-size: 1.0625rem; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover { background: var(--white); }
+  .btn-navy:hover { background: var(--deep); }
+  .btn-line:hover { background: var(--navy-line); }
+}
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+
+/* ---- top bar */
+.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 2rem; padding: 1.25rem var(--gutter); color: var(--white); }
+.brand { display: inline-flex; align-items: center; gap: .75rem; font: 800 1.5rem/1 var(--display); letter-spacing: -.01em; text-decoration: none; }
+.brand img { width: 2.75rem; height: 2.75rem; border-radius: .8rem; }
+.top nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.top nav a { text-decoration: none; padding: .5rem 0; font-weight: 600; font-size: 1.0625rem; }
+@media (hover: hover) { .top nav a:hover { text-decoration: underline; } }
+@media (max-width: 56rem) { .top nav { display: none; } .top .btn { margin-left: auto; } }
+
+/* ---- 1. the net that folds. Without script this is a plain two-part section. */
+.fold { position: relative; overflow: clip; background: var(--navy); color: var(--white); }
+.pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; min-height: 100svh; padding: 7rem var(--gutter) calc(var(--curve) + 3rem); max-width: 96rem; margin-inline: auto; }
+.beats { display: grid; gap: 5rem; min-width: 0; }
+.fold h2 { font-size: clamp(2.1rem, 4.4vw, 4.25rem); }
+.fold .lead { color: var(--on-navy); max-width: 26em; }
+.faces { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.faces button { width: 4rem; height: 4rem; border: 2px solid var(--navy-line); border-radius: 1.1rem; background: none; font: 800 1.6rem/1 var(--display); cursor: pointer; touch-action: manipulation; user-select: none; transition: transform .16s var(--out), background-color .16s; }
+.faces button:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .faces button:hover { background: var(--navy-line); } }
+.faces button[aria-pressed="true"] { background: var(--white); color: var(--navy); border-color: var(--white); }
+
+/* --s is the size of a face on the finished cube. The flat net is that, scaled down, and not the
+   other way round: enlarging a layer blurs its letters. */
+.scene { --s: min(20vw, 36svh, 20rem); perspective: 78rem; display: grid; place-items: center; min-height: calc(var(--s) * 1.95); }
+.squares { position: absolute; inset: calc(var(--s) * -4.5); background: linear-gradient(var(--navy-line) 2px, transparent 2px) 0 0 / calc(var(--s) * .5) calc(var(--s) * .5), linear-gradient(90deg, var(--navy-line) 2px, transparent 2px) 0 0 / calc(var(--s) * .5) calc(var(--s) * .5); mask-image: radial-gradient(closest-side, #000 20%, transparent); opacity: var(--paper, .55); transform: translateZ(-3px); }
+.solid, .centre, .face { transform-style: preserve-3d; }
+.solid { width: var(--s); height: var(--s); transform: rotateX(50deg) rotateZ(-28deg) scale(.58); }
+.centre { width: 100%; height: 100%; transform: translate3d(calc(var(--s) * -.5), 0, 0); }
+.face { position: absolute; width: var(--s); height: var(--s); display: grid; place-items: center; background: var(--white); color: var(--navy); border: calc(var(--s) * .028) solid var(--navy); border-radius: calc(var(--s) * .045); font: 800 calc(var(--s) * .46)/1 var(--display); }
+.face::after { content: ""; position: absolute; inset: calc(var(--s) * -.028); border-radius: inherit; background: var(--navy); opacity: var(--shade, 0); }
+.face[data-face="A"] { inset: 0; background: var(--gold); }
+.up { left: calc(var(--s) * -.028); bottom: calc(100% + var(--s) * .028); margin-bottom: calc(var(--s) * -.028 + var(--s) * .028); transform-origin: 50% 100%; }
+.down { left: calc(var(--s) * -.028); top: calc(100% + var(--s) * .028); transform-origin: 50% 0; }
+.left { top: calc(var(--s) * -.028); right: calc(100% + var(--s) * .028); transform-origin: 100% 50%; }
+.right { top: calc(var(--s) * -.028); left: calc(100% + var(--s) * .028); transform-origin: 0 50%; }
+.closed .face { backface-visibility: hidden; }
+.closed [data-face="D"] { background: var(--gold); }
+
+.js .fold.pinned { height: 420svh; }
+.js .pinned .pin { position: sticky; top: 0; height: 100svh; min-height: 34rem; }
+.js .pinned .beats { gap: 0; }
+.js .pinned .beat { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transform: translateY(1.5rem); transition: opacity .35s var(--out), transform .5s var(--out), visibility 0s .35s; }
+.js .pinned .beat.on { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; }
+
+@media (max-width: 56rem) and (orientation: portrait) {
+  .pin { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; padding-top: 6rem; }
+  .scene { --s: min(37vw, 25svh); min-height: calc(var(--s) * 1.85); }
+  .js .pinned .pin { grid-template-rows: auto minmax(0, 1fr); padding-bottom: calc(var(--curve) + 1rem); }
+  .js .pinned .beat { align-self: start; }
+  .js .fold.pinned { height: 360svh; }
+  .fold .lead { margin-top: 1rem; }
+  .fold .btn { padding-inline: 1.3rem; }
+  .fold .actions { gap: .6rem; }
+  .fold .actions, .faces { margin-top: 1.5rem; }
+  .faces { gap: .6rem; }
+  .faces button { width: 3.4rem; height: 3.4rem; }
+}
+/* The smallest phones, and any phone on its side. */
+@media (max-width: 23.5rem), (max-height: 34rem) {
+  .fold h1 { font-size: clamp(2.3rem, 5.4vw, 3.25rem); }
+  .fold h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+  .fold .lead { font-size: 1.0625rem; margin-top: .75rem; }
+  .fold .actions, .faces { margin-top: 1.25rem; }
+  .fold .btn-line { display: none; }
+  .faces { gap: .45rem; }
+  .faces button { width: 2.95rem; height: 2.95rem; border-radius: .9rem; font-size: 1.35rem; }
+  .top { padding-block: .85rem; }
+  .top .btn { padding-inline: 1rem; }
+}
+@media (max-height: 34rem) {
+  .pin { padding-block: 4.5rem calc(var(--curve) + 1rem); }
+  .js .pinned .pin { min-height: 0; }
+}
+
+/* ---- 2. the two tests */
+.versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 6rem); margin-block: clamp(3rem, 6vw, 5rem) 3rem; }
+.versus article { display: grid; grid-template-rows: auto 1fr auto; gap: 2rem; }
+.papers { display: grid; align-content: start; gap: 1.6rem; }
+.papers li { display: grid; gap: .5rem; }
+.paper { font-weight: 600; }
+.mins { color: var(--soft); font-size: 1rem; line-height: 1.4; }
+.bar { display: block; height: calc(var(--w) * 1.375rem); width: calc(var(--l) * 100%); background: var(--navy); border-radius: .4rem; transform-origin: 0 50%; }
+.unmarked { background: none; border: 2px dashed var(--navy-line); }
+.pieces { display: flex; gap: .35rem; width: 100%; background: none; }
+.pieces i { width: 9%; border-radius: .4rem; background: var(--navy); }
+.pieces i:nth-child(2) { opacity: .6; } .pieces i:nth-child(3) { opacity: .3; }
+.js .bar.wait { transform: scaleX(0); }
+.js .bar { transition: transform .9s var(--out); }
+
+/* ---- 3. the daily five, 6. the parent */
+.phone { width: min(100%, 21rem); justify-self: center; padding: .55rem; border-radius: 3rem; background: var(--deep); box-shadow: 0 2.5rem 5rem -1.5rem rgb(var(--shadow) / .45); }
+.phone img { border-radius: 2.5rem; }
+.five { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.five h2 { font-size: clamp(2.9rem, 7.4vw, 7rem); line-height: .94; }
+.five .phone { margin-block: calc(var(--section) * -.35) calc(var(--section) * -.75 - var(--curve)); }
+#five { overflow: clip; }
+.parent { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.promises { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.promises div { padding-block: 1.35rem; border-top: 2px solid var(--line); }
+.promises dt { font: 800 clamp(1.35rem, 2vw, 1.75rem)/1.2 var(--display); }
+.promises dd { margin-top: .3rem; max-width: 34em; }
+
+/* ---- 4. real questions */
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.count { margin-top: 1.5rem; max-width: 26em; color: var(--soft); }
+.count strong { color: var(--navy); }
+.sampler { min-width: 0; padding: clamp(1.25rem, 2.6vw, 2.25rem); border-radius: 2rem; background: var(--white); }
+.tabs { display: none; gap: .35rem; margin-bottom: 1.75rem; padding: .35rem; border-radius: 99rem; background: var(--sky); }
+.js .tabs { display: flex; }
+.tabs button { flex: 1 1 auto; min-height: 2.75rem; padding: .35rem .75rem; border: 0; border-radius: 99rem; background: none; font-weight: 600; font-size: 1.0625rem; line-height: 1.15; cursor: pointer; }
+.tabs [aria-selected="true"] { background: var(--gold); }
+.question + .question { margin-top: 3rem; }
+.js .question + .question { margin-top: 0; }
+.js .question[hidden] { display: none; }
+.options { display: grid; gap: .65rem; margin-top: 1.5rem; }
+.options button { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 3.75rem; padding: .6rem 1rem .6rem .7rem; border: 2px solid var(--line); border-radius: 1.1rem; background: var(--white); text-align: left; font-weight: 600; font-size: 1.1875rem; cursor: pointer; touch-action: manipulation; transition: transform .16s var(--out), border-color .16s, background-color .16s; }
+.options button:active:not(:disabled) { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) { .options button:hover:not(:disabled) { border-color: var(--navy); } }
+.options i { flex: none; display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .7rem; background: var(--navy); color: var(--white); font: 800 1.1rem/1 var(--display); }
+.options button:disabled { cursor: default; color: inherit; }
+.options .right { border-color: var(--green); background: var(--green-soft); }
+.options .right i { background: var(--green); }
+.options .wrong { border-color: var(--red); background: var(--red-soft); }
+.options .wrong i { background: var(--red); }
+.why { margin-top: 1.35rem; }
+.js .why { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; visibility: hidden; transition: grid-template-rows .4s var(--out), opacity .3s; }
+.js .why.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.why p { min-height: 0; overflow: hidden; }
+.js .why p { padding-top: 0; transition: padding .4s var(--out); }
+.js .why.open p { padding-top: 1.35rem; }
+
+/* ---- 5. the scale */
+.scale { position: relative; height: 19rem; margin-block: clamp(2rem, 5vw, 4rem) 1rem; }
+.scale::before { content: ""; position: absolute; inset: 50% 0 auto; height: .5rem; margin-top: -.25rem; border-radius: 1rem; background: var(--navy-line); }
+.gap { position: absolute; top: 50%; left: calc(var(--from) * 100%); width: calc((var(--to) - var(--from)) * 100%); height: 1.5rem; margin-top: -.75rem; background: var(--gold); border-radius: .4rem; transform-origin: 0 50%; }
+.js .gap { transition: transform 1.2s var(--out) .15s; }
+.js .gap.wait { transform: scaleX(0); }
+.mark { position: absolute; left: calc(var(--at) * 100%); bottom: calc(50% + 1.75rem); translate: -50% 0; font-size: 1.0625rem; line-height: 1.3; text-align: center; white-space: nowrap; color: var(--on-navy); }
+.mark b { display: block; font: 800 clamp(2.5rem, 5vw, 4.5rem)/1 var(--display); letter-spacing: -.02em; color: var(--white); }
+.mark.key b { font-size: clamp(3.5rem, 8vw, 7rem); color: var(--gold); }
+.mark.under { bottom: auto; top: calc(50% + 1.75rem); }
+.mark.under b { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.mark.end b { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.mark.end { translate: -100% 0; text-align: right; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 5rem); max-width: 70rem; }
+
+/* ---- the film */
+.film { margin-top: clamp(2rem, 5vw, 4rem); border-radius: 1.75rem; overflow: hidden; }
+.film button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.film img, .film video, .film iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; object-fit: cover; }
+.film .btn { position: absolute; left: clamp(.75rem, 2.5vw, 2rem); bottom: clamp(.75rem, 2.5vw, 2rem); box-shadow: 0 1rem 2.5rem rgb(var(--shadow) / .4); }
+@media (max-width: 56rem) { .film .btn { left: auto; right: .75rem; min-height: 2.875rem; padding: .5rem 1.1rem; font-size: 1.0625rem; } }
+.film :focus-visible { outline-offset: -6px; border-radius: 1.75rem; }
+
+/* ---- 7. price */
+.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); margin-block: clamp(2.5rem, 6vw, 5rem) 2.5rem; }
+.price p + p { max-width: 24em; margin-top: 1rem; }
+.amount { font: 800 clamp(5rem, 13vw, 12rem)/.85 var(--display); letter-spacing: -.03em; }
+.price + .price .amount { font-size: clamp(3.4rem, 8.4vw, 7.75rem); line-height: 1.316; }
+
+/* ---- 8. get it */
+.get h2 { font-size: clamp(3.4rem, 10vw, 9.5rem); line-height: .9; }
+.routes { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.routes li { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 1.75rem; border-top: 2px solid var(--navy); }
+.routes p { margin-top: .35rem; max-width: 36em; }
+
+/* ---- footer */
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); font-size: 1rem; line-height: 1.55; }
+.foot .brand { color: var(--white); margin-bottom: 1.25rem; }
+.foot h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: 0; color: var(--white); margin-bottom: .9rem; }
+.foot p + p, .foot li + li { margin-top: .9rem; }
+.foot a { color: var(--white); overflow-wrap: anywhere; }
+.legal { grid-column: 1 / -1; padding-top: 2rem; border-top: 2px solid var(--navy-line); max-width: none; }
+
+@media (max-width: 56rem) {
+  .versus, .five, .parent, .ask, .two, .prices, .foot { grid-template-columns: minmax(0, 1fr); }
+  .versus { gap: 4.5rem; }
+  .five .phone { margin-block: 1rem calc(var(--section) * -1.6 - var(--curve)); }
+  .phone { width: min(82%, 19rem); }
+  .routes li { flex-direction: column; align-items: flex-start; }
+  .routes .btn { width: 100%; }
+  .price + .price .amount { line-height: 1; }
+  /* The scale turns upright: four labels side by side do not fit a phone. */
+  .scale { height: 27rem; margin-left: .5rem; }
+  .scale::before { inset: 0 auto 0 0; width: .5rem; height: auto; margin: 0; }
+  .gap { left: -.5rem; width: 1.5rem; margin: 0; top: auto; bottom: calc(var(--from) * 100%); height: calc((var(--to) - var(--from)) * 100%); transform-origin: 50% 100%; }
+  .js .gap.wait { transform: scaleY(0); }
+  .mark, .mark.under, .mark.end { left: 2.25rem; top: auto; bottom: calc(var(--at) * 100%); translate: 0 50%; display: flex; align-items: center; gap: .85rem; text-align: left; }
+  .mark.end { translate: 0 100%; } .mark.end b { font-size: 1.75rem; }
+  .mark b { font-size: 2.25rem; } .mark.key b { font-size: 3.5rem; } .mark.under b { font-size: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="app-icon.png" width="256" height="256" alt="">OreOfe</a>
+  <nav aria-label="Main">
+    <a href="#tests">The two tests</a>
+    <a href="#questions">Questions</a>
+    <a href="#parents">For parents</a>
+    <a href="#price">Price</a>
+  </nav>
+  <a class="btn btn-gold small" href="app/index.html">Open the app</a>
+</header>
+<main id="main">
+<section class="fold" id="top">
+  <div class="pin">
+    <div class="beats">
+      <div class="beat" data-beat="0">
+        <h1>Practice for the test they&rsquo;ll actually&nbsp;sit.</h1>
+        <p class="lead">OreOfe is 11+ practice for the Kent Test and the Medway Test, built as the two different exams they are.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="app/index.html">Try the app</a>
+          <a class="btn btn-line" href="#get">Get it on Android</a>
+        </div>
+      </div>
+      <div class="beat" data-beat="1">
+        <h2>Fold this up in your head. Which face ends up opposite&nbsp;A?</h2>
+        <div class="faces" role="group" aria-label="Choose a face">
+          <button type="button" data-pick="B">B</button>
+          <button type="button" data-pick="C">C</button>
+          <button type="button" data-pick="D">D</button>
+          <button type="button" data-pick="E">E</button>
+          <button type="button" data-pick="F">F</button>
+        </div>
+      </div>
+      <div class="beat" data-beat="2">
+        <h2 aria-live="polite"><span data-verdict>It&rsquo;s&nbsp;D.</span></h2>
+        <p class="lead">A folding net is easier to watch than to read about. When a child gets one wrong in OreOfe, they can watch a net close step by step and try again.</p>
+        <div class="actions"><a class="btn btn-gold" href="app/index.html">Try the app</a></div>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="solid"><i class="squares"></i><div class="centre">
+        <div class="face" data-face="A"><b>A</b>
+          <div class="face up" data-face="B"><b>B</b></div>
+          <div class="face down" data-face="F"><b>F</b></div>
+          <div class="face left" data-face="E"><b>E</b></div>
+          <div class="face right" data-face="C"><b>C</b>
+            <div class="face right" data-face="D"><b>D</b></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="sheet white" id="tests">
+  <div class="wrap">
+    <div class="intro">
+      <h2>The 11+ isn&rsquo;t one&nbsp;exam.</h2>
+      <p class="lead">Kent and Medway set different papers, time them differently and count them differently. OreOfe keeps the two apart.</p>
+    </div>
+    <div class="versus">
+      <article>
+        <h3>Kent Test</h3>
+        <ul class="papers">
+          <li><span class="paper">English</span><span class="bar " style="--l:0.500;--w:1"></span><span class="mins">25 minutes</span></li>
+          <li><span class="paper">Maths</span><span class="bar " style="--l:0.500;--w:1"></span><span class="mins">25 minutes</span></li>
+          <li><span class="paper">Verbal reasoning</span><span class="bar " style="--l:0.400;--w:1"></span><span class="mins">20 minutes</span></li>
+          <li><span class="paper">Non-verbal and spatial</span><span class="bar pieces" style="--w:1"><i></i><i></i><i></i></span><span class="mins">4 to 5 minutes at a time. Kent doesn&rsquo;t publish how many</span></li>
+          <li><span class="paper">Writing</span><span class="bar unmarked" style="--l:0.800;--w:1"></span><span class="mins">40 minutes, not marked</span></li>
+        </ul>
+        <p>For 2027 entry a child needs <strong>345 in total</strong>, with <strong>no paper under 111</strong>. One weak paper can undo two strong ones.</p>
+      </article>
+      <article>
+        <h3>Medway Test</h3>
+        <ul class="papers">
+          <li><span class="paper">English</span><span class="bar " style="--l:0.600;--w:2"></span><span class="mins">30 minutes, counts twice</span></li>
+          <li><span class="paper">Maths</span><span class="bar " style="--l:1.000;--w:2"></span><span class="mins">50 minutes, counts twice</span></li>
+          <li><span class="paper">Reasoning</span><span class="bar " style="--l:0.900;--w:1"></span><span class="mins">45 minutes in five timed parts, counts once</span></li>
+        </ul>
+        <p>Only the <strong>weighted total</strong> decides it, and there&rsquo;s <strong>no minimum on any one paper</strong>. A point in English or Maths is worth two in Reasoning.</p>
+      </article>
+    </div>
+    <p class="source">A longer bar is more time. A thicker bar counts for more. Read on 19 October 2026 from <a href="https://www.kent.gov.uk/education-and-children/schools/school-places/kent-test/kent-test-results">Kent County Council</a> and <a href="https://www.medway.gov.uk/info/200137/schools_and_learning/1049/medway_test_11">Medway Council</a>, who can change them: check with your council before you rely on a number.</p>
+  </div>
+</section>
+<section class="sheet gold" id="five">
+  <div class="wrap five">
+    <div class="intro">
+      <h2>Five questions a day. Then it tells them to stop.</h2>
+      <p class="lead">It takes about six minutes. Every child gets the same five that day, and missing a day costs nothing.</p>
+    </div>
+    <div class="phone"><img src="shots/five.webp" width="780" height="1688" alt="OreOfe after a finished set: four out of five, and a card that says today is done and to come back tomorrow." loading="lazy" decoding="async"></div>
+  </div>
+</section>
+<section class="sheet sky" id="questions">
+  <div class="wrap ask">
+    <div class="intro">
+      <h2>Go on, get one&nbsp;wrong.</h2>
+      <p class="lead">These three are straight from the app. The explanation shows you the trap as well as the answer.</p>
+      <p class="count"><strong>6,385</strong> questions in the app, <strong>1,919</strong> of them with a drawn figure.</p>
+    </div>
+    <div class="sampler">
+      <div class="tabs" role="tablist" aria-label="Subject">
+        <button type="button" role="tab" id="tab-0" aria-controls="q-0" aria-selected="true">Maths</button>
+        <button type="button" role="tab" id="tab-1" aria-controls="q-1" aria-selected="false" tabindex="-1">Verbal reasoning</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="q-2" aria-selected="false" tabindex="-1">English</button>
+      </div>
+      <div class="question" id="q-0" role="tabpanel" aria-labelledby="tab-0" data-answer="1">
+        <h3>Mina has 48 sweets. She gives 1/4 to Ben and 1/3 of the rest to Cara. How many sweets are left?</h3>
+        <div class="options">
+          <button type="button" data-option="0"><i aria-hidden="true">A</i>18</button>
+          <button type="button" data-option="1"><i aria-hidden="true">B</i>24</button>
+          <button type="button" data-option="2"><i aria-hidden="true">C</i>28</button>
+          <button type="button" data-option="3"><i aria-hidden="true">D</i>36</button>
+        </div>
+        <div class="why" aria-live="polite"><p><strong data-result>The answer is 24.</strong> In a two-stage problem, work out what is left after each stage before starting the next one. A quarter of 48 is 12, leaving 36, and a third of 36 is 12, leaving 24. The trap 36 stops after the first stage, which is the amount left before Cara has taken anything at all.</p></div>
+      </div>
+      <div class="question" id="q-1" role="tabpanel" aria-labelledby="tab-1" data-answer="0">
+        <h3>If KENT is coded as LFOU, how is TEST coded?</h3>
+        <div class="options">
+          <button type="button" data-option="0"><i aria-hidden="true">A</i>UFTU</button>
+          <button type="button" data-option="1"><i aria-hidden="true">B</i>SDRS</button>
+          <button type="button" data-option="2"><i aria-hidden="true">C</i>TFTU</button>
+          <button type="button" data-option="3"><i aria-hidden="true">D</i>UFTS</button>
+        </div>
+        <div class="why" aria-live="polite"><p><strong data-result>The answer is UFTU.</strong> Work out the rule from the example before you touch the second word. Every letter of KENT moves one place forward to give LFOU, so TEST becomes UFTU. The trap SDRS moves every letter one place backwards, which is the rule read from the code to the word instead of from the word to the code.</p></div>
+      </div>
+      <div class="question" id="q-2" role="tabpanel" aria-labelledby="tab-2" data-answer="0">
+        <h3>Which word is closest in meaning to cautious?</h3>
+        <div class="options">
+          <button type="button" data-option="0"><i aria-hidden="true">A</i>careful</button>
+          <button type="button" data-option="1"><i aria-hidden="true">B</i>rapid</button>
+          <button type="button" data-option="2"><i aria-hidden="true">C</i>cheerful</button>
+          <button type="button" data-option="3"><i aria-hidden="true">D</i>heavy</button>
+        </div>
+        <div class="why" aria-live="polite"><p><strong data-result>The answer is careful.</strong> Put the word into a sentence you understand before you compare the options. Cautious describes someone taking care to avoid risk, so careful could replace it without changing the meaning. The trap rapid belongs to the same family of words about how someone acts, but it describes speed rather than care.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sheet navy" id="scores">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Qualifying isn&rsquo;t getting&nbsp;in.</h2>
+      <p class="lead">Children starting grammar school in 2026 qualified in Kent with 332. The Judd School&rsquo;s inner-area places ran out at 389.</p>
+    </div>
+    <div class="scale" role="img" aria-label="A scale of Kent Test totals. 332 qualified. 389 was the last score offered an inner-area place at The Judd School, 403 the last outer-area score. The maximum is 423.">
+      <span class="gap" style="--from:0.2602;--to:0.7236"></span>
+      <span class="mark" style="--at:0.2602"><b>332</b> Qualified in Kent</span>
+      <span class="mark key" style="--at:0.7236"><b>389</b> Judd, inner area</span>
+      <span class="mark under" style="--at:0.8374"><b>403</b> Judd, outer area</span>
+      <span class="mark end" style="--at:1"><b>423</b> Highest possible</span>
+    </div>
+    <div class="two">
+      <p>OreOfe puts the two numbers side by side for the schools you choose, with the source and the date next to each. If a school publishes nothing, it says so instead of guessing.</p>
+      <p class="source">These are results for one year. They move, and they aren&rsquo;t entry requirements: not every child on 389 was offered a place. Sources: <a href="https://www.kent.gov.uk/education-and-children/schools/school-places/kent-test/kent-test-results">Kent County Council</a> and <a href="https://www.judd.online/y7-joiners">The Judd School</a>, read 19 October 2026.</p>
+    </div>
+  </div>
+</section>
+<section class="sheet white" id="parents">
+  <div class="wrap parent">
+    <div>
+      <h2>Made for a child. Run by&nbsp;you.</h2>
+      <dl class="promises">
+        <div><dt>You own the account.</dt><dd>Your child has no email address or password. They open their own profile with a PIN you choose together.</dd></div>
+        <div><dt>No adverts and no tracking.</dt><dd>That goes for the app and for this page.</dd></div>
+        <div><dt>No child is ranked by name.</dt><dd>Teams add up effort, never marks, and no child is shown to another.</dd></div>
+        <div><dt>Nothing they earn is taken away.</dt><dd>No countdowns, no guilt and no lost progress for taking a week off.</dd></div>
+        <div><dt>Delete means delete.</dt><dd>Download everything or erase everything, from inside the app.</dd></div>
+      </dl>
+    </div>
+    <div class="phone"><img src="shots/parent.webp" width="780" height="1688" alt="The parent's school screen in OreOfe, showing the Kent qualifying total and the minimum on each paper, each with its source and date." loading="lazy" decoding="async"></div>
+  </div>
+</section>
+<section class="sheet navy" id="film">
+  <div class="wrap">
+    <h2>See it in 38 seconds.</h2>
+    <p class="lead">Every phone screen in it is the real app, recorded. The words are all on screen, so it works with the sound off.</p>
+    <div class="film" id="film-frame"><button id="film-play" type="button"><img src="shots/film.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="btn btn-gold">Play the film</span></button></div>
+  </div>
+</section>
+<section class="sheet sky" id="price">
+  <div class="wrap">
+    <h2>The daily five is free. For&nbsp;good.</h2>
+    <div class="prices">
+      <div class="price">
+        <p class="amount">£99</p>
+        <p><strong>Everything, for the whole exam cycle.</strong> You pay once and it doesn&rsquo;t renew. It covers every child profile on your account.</p>
+      </div>
+      <div class="price">
+        <p class="amount">£12.99</p>
+        <p><strong>Or everything, by the month.</strong> You cancel in the app store whenever you like.</p>
+      </div>
+    </div>
+    <p class="source">Nothing is on sale yet. These are the prices we plan to charge, they could still change, and until then the whole app is unlocked.</p>
+  </div>
+</section>
+<section class="sheet gold" id="get">
+  <div class="wrap get">
+    <h2>Try it&nbsp;tonight.</h2>
+    <ul class="routes">
+      <li><div><h3>In your browser</h3><p>Look around as a ready-made parent or child. There&rsquo;s nothing to sign up for, and what you do stays on your device.</p></div><a class="btn btn-navy" href="app/index.html">Open the app</a></li>
+      <li data-expires="2027-01-08"><div><h3>On an Android phone</h3><p>The same test version, installed. Android will ask you to allow it, because it isn&rsquo;t from the Play Store yet.</p></div><a class="btn btn-navy" href="https://expo.dev/accounts/semilogo/projects/kent-medway-eleven/builds/17ff3aac-a895-418b-a258-9032dd5d1180">Install it</a></li>
+      <li><div><h3>Google Play and the App Store</h3><p>Not listed yet.</p></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="sheet deep">
+  <div class="wrap foot">
+    <div>
+      <p class="brand"><img src="app-icon.png" width="256" height="256" alt="">OreOfe</p>
+      <p>OreOfe is independent and is not affiliated with, endorsed by, or connected to Kent County Council, Medway Council, GL Assessment, Quest Assessments, or any school.</p>
+    </div>
+    <div><h2>Get in touch</h2>
+      <p><a href="mailto:rantimi.o@gmail.com">rantimi.o@gmail.com</a><br>Help with the app. We aim to reply within 5 working days.</p>
+      <p><a href="mailto:rantimitola@gmail.com">rantimitola@gmail.com</a><br>Your family&rsquo;s data.</p>
+    </div>
+    <div><h2>The small print</h2><p>The privacy policy, the children&rsquo;s notice and the terms are inside the app now, and will be published here when the app is listed.</p></div>
+    <p class="legal">Test dates, papers and scores are set by the councils and the schools, and they change. No practice can promise a pass or a place, and OreOfe doesn&rsquo;t. Oreofe, Gillingham Baptist Church, Medway, ME7 5TJ, United Kingdom. When accounts open, family data is kept in Frankfurt, Germany, not in the United Kingdom. This page sets no cookies and has no analytics. It loads nothing from any other company. © 2026 Oreofe.</p>
+  </div>
+</footer>
+<script>/* How the page moves. It sets no cookie, stores nothing and requests nothing; build.mjs refuses
+   to publish it if it ever does. Everything here is an addition: the page reads without it. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  root.classList.add("js");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var clamp = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n; };
+
+  /* ---------------------------------------------------------------- the net that folds */
+  var fold = document.querySelector(".fold");
+  var solid = fold.querySelector(".solid");
+  var centre = fold.querySelector(".centre");
+  var beats = fold.querySelectorAll(".beat");
+  var picks = fold.querySelectorAll("[data-pick]");
+  var face = {};
+  each(fold.querySelectorAll(".face"), function (el) { face[el.dataset.face] = el; });
+
+  /* Scroll position -> where the net has got to. Each row: at, tilt, turn, spin, folded, size. */
+  var SCORE = [
+    [0.00, 50, 0, -28, 0, 0.58],
+    [0.17, 8, -16, 0, 0, 0.56],
+    [0.40, 8, -16, 0, 0, 0.56],
+    [0.68, -24, -34, 0, 1, 1],
+    [0.74, -24, -34, 0, 1, 1],
+    [0.94, -20, -216, 0, 1, 1],
+    [1.00, -20, -216, 0, 1, 1]
+  ];
+  var BEATS = [0.13, 0.62]; /* the headline gives way to the question, the question to the answer */
+
+  function pose(at) {
+    for (var i = 1; i < SCORE.length; i += 1) {
+      if (at > SCORE[i][0]) continue;
+      var a = SCORE[i - 1], b = SCORE[i];
+      var t = clamp((at - a[0]) / (b[0] - a[0]));
+      t = t * t * (3 - 2 * t);
+      return [1, 2, 3, 4, 5].map(function (k) { return a[k] + (b[k] - a[k]) * t; });
+    }
+    return SCORE[SCORE.length - 1].slice(1);
+  }
+
+  var RAD = Math.PI / 180;
+  function lit(x, y, z, tilt, turn, spin) {
+    /* the same rotateX(tilt) rotateY(turn) rotateZ(spin) the solid carries, applied to a normal */
+    var c = Math.cos(spin * RAD), s = Math.sin(spin * RAD), x1 = x * c - y * s, y1 = x * s + y * c;
+    c = Math.cos(turn * RAD); s = Math.sin(turn * RAD);
+    var x2 = x1 * c + z * s, z2 = -x1 * s + z * c;
+    c = Math.cos(tilt * RAD); s = Math.sin(tilt * RAD);
+    var y3 = y1 * c - z2 * s, z3 = y1 * s + z2 * c;
+    return clamp((1 - (x2 * -0.34 + y3 * -0.52 + z3 * 0.78)) * 0.3);
+  }
+
+  function draw(at) {
+    var p = pose(at), tilt = p[0], turn = p[1], spin = p[2], folded = p[3], a = folded * 90, r = a * RAD;
+    solid.style.transform = "rotateX(" + tilt + "deg) rotateY(" + turn + "deg) rotateZ(" + spin + "deg) scale3d(" + [p[4], p[4], p[4]] + ")";
+    /* the squared paper the net was drawn on is left behind as it lifts */
+    solid.style.setProperty("--paper", (0.55 * clamp((38 - folded * 90) / 38) * clamp((tilt + 6) / 40)).toFixed(3));
+    centre.style.transform = "translate3d(calc(var(--s) * " + (folded - 1) / 2 + "),0,calc(var(--s) * " + folded / 2 + "))";
+    face.B.style.transform = "rotateX(" + a + "deg)";
+    face.F.style.transform = "rotateX(" + -a + "deg)";
+    face.E.style.transform = "rotateY(" + -a + "deg)";
+    face.C.style.transform = face.D.style.transform = "rotateY(" + a + "deg)";
+    var s = Math.sin(r), c = Math.cos(r);
+    var normals = { A: [0, 0, 1], B: [0, -s, c], F: [0, s, c], E: [-s, 0, c], C: [s, 0, c], D: [Math.sin(2 * r), 0, Math.cos(2 * r)] };
+    for (var key in normals) face[key].style.setProperty("--shade", lit(normals[key][0], normals[key][1], normals[key][2], tilt, turn, spin).toFixed(3));
+    solid.classList.toggle("closed", folded === 1);
+  }
+
+  var verdict = fold.querySelector("[data-verdict]");
+  function judge(choice) {
+    each(picks, function (b) { b.setAttribute("aria-pressed", String(b.dataset.pick === choice)); });
+    verdict.textContent = choice === "D" ? "D. You\u2019ve got\u00a0it." : "Not " + choice + ". It\u2019s\u00a0D.";
+  }
+
+  if (still) {
+    draw(0.25);
+    each(picks, function (b) { b.addEventListener("click", function () { judge(b.dataset.pick); draw(1); }); });
+  } else {
+    fold.classList.add("pinned");
+    var travel = function () { return fold.offsetHeight - window.innerHeight; };
+    var shown = -1, waiting = false;
+    var frame = function () {
+      waiting = false;
+      var at = clamp(-fold.getBoundingClientRect().top / travel());
+      draw(at);
+      var beat = at < BEATS[0] ? 0 : at < BEATS[1] ? 1 : 2;
+      if (beat !== shown) {
+        shown = beat;
+        each(beats, function (el, i) { el.classList.toggle("on", i === beat); });
+      }
+    };
+    var ask = function () { if (!waiting) { waiting = true; window.requestAnimationFrame(frame); } };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    frame();
+    each(picks, function (b) {
+      b.addEventListener("click", function () {
+        judge(b.dataset.pick);
+        window.scrollTo({ top: fold.offsetTop + travel() * 0.96, behavior: "smooth" });
+      });
+    });
+
+    /* Bars and the score gap grow once, when they are first seen. */
+    var grow = document.querySelectorAll(".bar:not(.pieces), .gap");
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("wait"); seen.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+      /* The parent is watched for size, so a bar at scale 0 is still seen: it keeps its layout box. */
+      each(grow, function (el) { el.classList.add("wait"); seen.observe(el); });
+    }
+  }
+
+  /* ----------------------------------------------------------------- the real questions */
+  var tabs = document.querySelectorAll("[role=tab]");
+  var panels = document.querySelectorAll(".question");
+  function select(index, focus) {
+    each(tabs, function (tab, i) {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+  }
+  each(tabs, function (tab, i) {
+    tab.addEventListener("click", function () { select(i); });
+    tab.addEventListener("keydown", function (event) {
+      var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (step) { event.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
+    });
+  });
+  select(0);
+
+  each(panels, function (panel) {
+    var options = panel.querySelectorAll("[data-option]");
+    var answer = Number(panel.dataset.answer);
+    var result = panel.querySelector("[data-result]");
+    var right = result.textContent;
+    each(options, function (option, i) {
+      option.addEventListener("click", function () {
+        each(options, function (o, n) { o.disabled = true; if (n === answer) o.classList.add("right"); });
+        if (i !== answer) option.classList.add("wrong");
+        result.textContent = i === answer ? "That\u2019s right." : "Not quite. " + right;
+        panel.querySelector(".why").classList.add("open");
+      });
+    });
+  });
+
+  /* A test build stops downloading on a known date. After it, say so rather than link to nothing. */
+  each(document.querySelectorAll("[data-expires]"), function (row) {
+    if (new Date() < new Date(row.dataset.expires)) return;
+    row.querySelector("p").textContent = "The current test version has expired. A new one is on its way.";
+    row.querySelector("a").remove();
+  });
+})();
+(function(){var play=document.getElementById("film-play");play.addEventListener("click",function(){var frame=document.getElementById("film-frame");var v=document.createElement("video");v.controls=true;v.playsInline=true;v.src="oreofe-film.mp4";v.setAttribute("aria-label","OreOfe launch film");v.autoplay=true;frame.replaceChildren(v);v.focus();});})();</script>
+</body>
+</html>
